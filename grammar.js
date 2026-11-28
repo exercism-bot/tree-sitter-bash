@@ -746,7 +746,7 @@ module.exports = grammar({
 
     _arithmetic_literal: $ => prec(1, choice(
       $.number,
-      $.subscript,
+      alias($._arithmetic_subscript, $.subscript),
       $.simple_expansion,
       $.expansion,
       $._simple_variable_name,
@@ -754,6 +754,18 @@ module.exports = grammar({
       $.string,
       $.raw_string,
     )),
+
+    // In arithmetic, the index is an arithmetic expression too, as in
+    // (( a[b ? c : d] )) or (( a[b[c]]=c ))
+    _arithmetic_subscript: $ => seq(
+      field('name', $.variable_name),
+      '[',
+      choice(
+        commaSep1(field('index', $._arithmetic_expression)),
+        field('index', alias(choice('@', '*'), $.word)),
+      ),
+      ']',
+    ),
 
     _arithmetic_binary_expression: $ => {
       const table = [

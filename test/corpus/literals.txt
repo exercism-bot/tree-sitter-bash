@@ -1759,6 +1759,46 @@ soft_errors_count=$[soft_errors_count + 1]
         (number)))))
 
 ================================================================================
+Arithmetic expansions with arithmetic subscripts
+================================================================================
+
+(( explored[b1 ? b1 : b2] ))
+(( inv_count[count[c]]=c ))
+echo $(( a[i,j] + ${#a[@]} ))
+
+--------------------------------------------------------------------------------
+
+(program
+  (compound_statement
+    (subscript
+      (variable_name)
+      (ternary_expression
+        (variable_name)
+        (variable_name)
+        (variable_name))))
+  (compound_statement
+    (binary_expression
+      (subscript
+        (variable_name)
+        (subscript
+          (variable_name)
+          (variable_name)))
+      (variable_name)))
+  (command
+    (command_name
+      (word))
+    (arithmetic_expansion
+      (binary_expression
+        (subscript
+          (variable_name)
+          (variable_name)
+          (variable_name))
+        (expansion
+          (subscript
+            (variable_name)
+            (word)))))))
+
+================================================================================
 Arithmetic expansions with bases and hex prefixes
 ================================================================================
 
