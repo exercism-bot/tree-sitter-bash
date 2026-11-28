@@ -5238,14 +5238,14 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "-?(0x)?[0-9]+(#[0-9A-Za-z@_]+)?"
+          "value": "-?(0[xX][0-9A-Fa-f]+|[0-9]+(#[0-9A-Za-z@_]+)?)"
         },
         {
           "type": "SEQ",
           "members": [
             {
               "type": "PATTERN",
-              "value": "-?(0x)?[0-9]+#"
+              "value": "-?[0-9]+#"
             },
             {
               "type": "CHOICE",
@@ -5253,6 +5253,36 @@
                 {
                   "type": "SYMBOL",
                   "name": "expansion"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "simple_expansion"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "command_substitution"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "-?0[xX]"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "expansion"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "simple_expansion"
                 },
                 {
                   "type": "SYMBOL",

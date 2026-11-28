@@ -1718,6 +1718,38 @@ soft_errors_count=$[soft_errors_count + 1]
         (number)))))
 
 ================================================================================
+Arithmetic expansions with bases and hex prefixes
+================================================================================
+
+echo $((10#$str))
+inp=$((0X$inp))
+echo $((0x1F + 2#101))
+
+--------------------------------------------------------------------------------
+
+(program
+  (command
+    (command_name
+      (word))
+    (arithmetic_expansion
+      (number
+        (simple_expansion
+          (variable_name)))))
+  (variable_assignment
+    (variable_name)
+    (arithmetic_expansion
+      (number
+        (simple_expansion
+          (variable_name)))))
+  (command
+    (command_name
+      (word))
+    (arithmetic_expansion
+      (binary_expression
+        (number)
+        (number)))))
+
+================================================================================
 Concatenation with double backticks
 ================================================================================
 

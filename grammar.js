@@ -858,9 +858,11 @@ module.exports = grammar({
     ansi_c_string: _ => /\$'([^']|\\')*'/,
 
     number: $ => choice(
-      /-?(0x)?[0-9]+(#[0-9A-Za-z@_]+)?/,
-      // the base can be an expansion or command substitution
-      seq(/-?(0x)?[0-9]+#/, choice($.expansion, $.command_substitution)),
+      /-?(0[xX][0-9A-Fa-f]+|[0-9]+(#[0-9A-Za-z@_]+)?)/,
+      // the digits after a base can be an expansion or command substitution
+      seq(/-?[0-9]+#/, choice($.expansion, $.simple_expansion, $.command_substitution)),
+      // and so can the digits after a hex prefix
+      seq(/-?0[xX]/, choice($.expansion, $.simple_expansion, $.command_substitution)),
     ),
 
     simple_expansion: $ => seq(
