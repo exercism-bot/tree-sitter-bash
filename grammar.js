@@ -759,7 +759,7 @@ module.exports = grammar({
 
     _arithmetic_concatenation: $ => seq(
       $.number,
-      repeat1(choice($.command_substitution, $.simple_expansion, $.expansion)),
+      repeat1(choice($.command_substitution, $.expansion)),
     ),
 
     // In arithmetic, the index is an arithmetic expression too, as in
@@ -791,15 +791,23 @@ module.exports = grammar({
         ['**', PREC.EXPONENT],
       ];
 
-      return choice(...table.map(([operator, precedence]) => {
-        // @ts-ignore
-        return prec.left(precedence, seq(
-          field('left', $._arithmetic_expression),
+      return choice(
+        ...table.map(([operator, precedence]) => {
           // @ts-ignore
-          field('operator', operator),
+          return prec.left(precedence, seq(
+            field('left', $._arithmetic_expression),
+            // @ts-ignore
+            field('operator', operator),
+            field('right', $._arithmetic_expression),
+          ));
+        }),
+        // the operator can come from a variable, as in $((a $op b))
+        prec.left(seq(
+          field('left', $._arithmetic_expression),
+          field('operator', $.simple_expansion),
           field('right', $._arithmetic_expression),
-        ));
-      }));
+        )),
+      );
     },
 
     _arithmetic_ternary_expression: $ => prec.left(PREC.TERNARY, seq(

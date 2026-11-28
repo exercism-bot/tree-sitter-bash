@@ -1759,13 +1759,14 @@ soft_errors_count=$[soft_errors_count + 1]
         (number)))))
 
 ================================================================================
-Arithmetic expansions with arithmetic subscripts
+Arithmetic expansions with subscripts, joined digits and variable operators
 ================================================================================
 
 (( explored[b1 ? b1 : b2] ))
 (( inv_count[count[c]]=c ))
 echo $(( a[i,j] + ${#a[@]} ))
-(( days=1$(date +%j) - 1$day ))
+(( days=1$(date +%j) - 1${day} ))
+echo $((a $op b))
 
 --------------------------------------------------------------------------------
 
@@ -1811,8 +1812,17 @@ echo $(( a[i,j] + ${#a[@]} ))
               (word))))
         (concatenation
           (number)
-          (simple_expansion
-            (variable_name)))))))
+          (expansion
+            (variable_name))))))
+  (command
+    (command_name
+      (word))
+    (arithmetic_expansion
+      (binary_expression
+        (variable_name)
+        (simple_expansion
+          (variable_name))
+        (variable_name)))))
 
 ================================================================================
 Arithmetic expansions with bases and hex prefixes

@@ -430,6 +430,10 @@
             "named": false
           },
           {
+            "type": "simple_expansion",
+            "named": true
+          },
+          {
             "type": "test_operator",
             "named": true
           },
