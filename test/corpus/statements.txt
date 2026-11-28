@@ -292,6 +292,38 @@ done
         (raw_string)))))
 
 ================================================================================
+C-style for statements with an operator in a variable
+================================================================================
+
+for ((i=start; i*i $cond n; i+=step)); do
+  echo $i
+done
+
+--------------------------------------------------------------------------------
+
+(program
+  (c_style_for_statement
+    (variable_assignment
+      (variable_name)
+      (word))
+    (binary_expression
+      (binary_expression
+        (word)
+        (word))
+      (simple_expansion
+        (variable_name))
+      (word))
+    (binary_expression
+      (word)
+      (word))
+    (do_group
+      (command
+        (command_name
+          (word))
+        (simple_expansion
+          (variable_name))))))
+
+================================================================================
 C-style for statements
 ================================================================================
 

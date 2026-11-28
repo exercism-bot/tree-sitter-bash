@@ -200,7 +200,7 @@ module.exports = grammar({
         )),
       ),
       seq(
-        field('body', choice($.if_statement, $.while_statement)),
+        field('body', choice($.if_statement, $.while_statement, $.compound_statement)),
         $.herestring_redirect,
       ),
       field('redirect', repeat1($._redirect)),
@@ -279,15 +279,23 @@ module.exports = grammar({
         ['**', PREC.EXPONENT],
       ];
 
-      return choice(...table.map(([operator, precedence]) => {
-        // @ts-ignore
-        return prec[operator === '**' ? 'right' : 'left'](precedence, seq(
-          field('left', $._c_expression_not_assignment),
+      return choice(
+        ...table.map(([operator, precedence]) => {
           // @ts-ignore
-          field('operator', operator),
+          return prec[operator === '**' ? 'right' : 'left'](precedence, seq(
+            field('left', $._c_expression_not_assignment),
+            // @ts-ignore
+            field('operator', operator),
+            field('right', $._c_expression_not_assignment),
+          ));
+        }),
+        // the operator can come from a variable, as in i*i $cond n
+        prec.left(seq(
+          field('left', $._c_expression_not_assignment),
+          field('operator', $.simple_expansion),
           field('right', $._c_expression_not_assignment),
-        ));
-      }));
+        )),
+      );
     },
     _c_postfix_expression: $ => prec(PREC.POSTFIX, seq(
       $._c_expression_not_assignment,

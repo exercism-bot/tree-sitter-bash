@@ -328,6 +328,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "while_statement"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "compound_statement"
                       }
                     ]
                   }
@@ -1251,6 +1255,39 @@
                 "content": {
                   "type": "STRING",
                   "value": "**"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "right",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_c_expression_not_assignment"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 0,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "left",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_c_expression_not_assignment"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "simple_expansion"
                 }
               },
               {

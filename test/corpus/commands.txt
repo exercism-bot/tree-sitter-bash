@@ -778,6 +778,32 @@ OUTER
       (heredoc_end))))
 
 ==========================================
+Herestrings after a brace group
+==========================================
+
+{ read -r row1; read -r row2; } <<< "$1"
+
+------------------------------------------
+
+(program
+  (redirected_statement
+    (compound_statement
+      (command
+        (command_name
+          (word))
+        (word)
+        (word))
+      (command
+        (command_name
+          (word))
+        (word)
+        (word)))
+    (herestring_redirect
+      (string
+        (simple_expansion
+          (variable_name))))))
+
+==========================================
 Herestrings
 ==========================================
 
