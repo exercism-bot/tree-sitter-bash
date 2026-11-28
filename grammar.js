@@ -822,7 +822,6 @@ module.exports = grammar({
           alias($._bare_dollar, '$'),
         ),
       )),
-      optional(seq($._concat, '$')),
     )),
 
     _special_character: _ => token(prec(-1, choice('{', '}', '[', ']'))),
