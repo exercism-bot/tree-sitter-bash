@@ -6422,6 +6422,15 @@
           "name": "_simple_variable_name"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expansion_max_length_postfix_expression"
+          },
+          "named": true,
+          "value": "postfix_expression"
+        },
+        {
           "type": "SYMBOL",
           "name": "number"
         },
@@ -6457,6 +6466,32 @@
           },
           "named": true,
           "value": "binary_expression"
+        }
+      ]
+    },
+    "_expansion_max_length_postfix_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_simple_variable_name"
+        },
+        {
+          "type": "FIELD",
+          "name": "operator",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "++"
+              },
+              {
+                "type": "STRING",
+                "value": "--"
+              }
+            ]
+          }
         }
       ]
     },

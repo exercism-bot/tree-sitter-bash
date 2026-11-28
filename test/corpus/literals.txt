@@ -693,6 +693,7 @@ ${alpha:25-$i:1}
 "${s:"$idx":1}"
 ${alpha:(i + $2)%26:1}
 ${input[@]:$start:$end}
+"${ciphertext:k++:1}"
 
 --------------------------------------------------------------------------------
 
@@ -743,7 +744,15 @@ ${input[@]:$start:$end}
         (simple_expansion
           (variable_name))
         (simple_expansion
-          (variable_name))))))
+          (variable_name)))))
+  (command
+    (command_name
+      (string
+        (expansion
+          (variable_name)
+          (postfix_expression
+            (variable_name))
+          (number))))))
 
 ================================================================================
 Variable Expansions with operators

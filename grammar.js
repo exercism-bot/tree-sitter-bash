@@ -1049,6 +1049,7 @@ module.exports = grammar({
 
     _expansion_max_length_expression: $ => choice(
       $._simple_variable_name,
+      alias($._expansion_max_length_postfix_expression, $.postfix_expression),
       $.number,
       $.simple_expansion,
       $.expansion,
@@ -1058,6 +1059,11 @@ module.exports = grammar({
       $.command_substitution,
       alias($._expansion_max_length_binary_expression, $.binary_expression),
     ),
+    _expansion_max_length_postfix_expression: $ => seq(
+      $._simple_variable_name,
+      field('operator', choice('++', '--')),
+    ),
+
     _expansion_max_length_binary_expression: $ => {
       const table = [
         [choice('+', '-'), PREC.ADD],
