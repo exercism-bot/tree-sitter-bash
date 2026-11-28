@@ -2568,6 +2568,21 @@
           }
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "index",
+            "content": {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "SYMBOL",
+                "name": "simple_expansion"
+              }
+            }
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {

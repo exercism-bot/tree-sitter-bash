@@ -530,6 +530,8 @@ module.exports = grammar({
       field('name', $.variable_name),
       '[',
       field('index', choice($._literal, $.binary_expression, $.unary_expression, $.ternary_expression, $.compound_statement, $.subshell)),
+      // the index is arithmetic, so a comma can have a space after it, as in a[$i, $j]=1
+      repeat(field('index', prec(-1, $.simple_expansion))),
       optional($._concat),
       ']',
       optional($._concat),

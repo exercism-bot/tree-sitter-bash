@@ -1108,12 +1108,13 @@ grep ^${var}$
         (variable_name)))))
 
 ================================================================================
-Subscripts with several expansions or a ternary
+Subscripts with several expansions, spaces or a ternary
 ================================================================================
 
 m[$i,$w]=${m[$j,$w]}
 echo ${board[$row,$col]}
 explored[b1 ? b1 : b2]=1
+rails[$i, $j]=-1
 
 --------------------------------------------------------------------------------
 
@@ -1155,6 +1156,16 @@ explored[b1 ? b1 : b2]=1
         (word)
         (word)
         (word)))
+    (number))
+  (variable_assignment
+    (subscript
+      (variable_name)
+      (concatenation
+        (simple_expansion
+          (variable_name))
+        (word))
+      (simple_expansion
+        (variable_name)))
     (number)))
 
 ================================================================================
