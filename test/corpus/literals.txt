@@ -1115,6 +1115,7 @@ m[$i,$w]=${m[$j,$w]}
 echo ${board[$row,$col]}
 explored[b1 ? b1 : b2]=1
 rails[$i, $j]=-1
+c[$i, 0]=0
 
 --------------------------------------------------------------------------------
 
@@ -1166,6 +1167,15 @@ rails[$i, $j]=-1
         (word))
       (simple_expansion
         (variable_name)))
+    (number))
+  (variable_assignment
+    (subscript
+      (variable_name)
+      (concatenation
+        (simple_expansion
+          (variable_name))
+        (word))
+      (number))
     (number)))
 
 ================================================================================

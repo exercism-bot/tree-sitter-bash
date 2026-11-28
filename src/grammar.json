@@ -2576,8 +2576,17 @@
               "type": "PREC",
               "value": -1,
               "content": {
-                "type": "SYMBOL",
-                "name": "simple_expansion"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "simple_expansion"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                ]
               }
             }
           }
