@@ -927,10 +927,10 @@ extglob_pattern:
             if (lexer->lookahead == ')' && scanner->last_glob_paren_depth == 0) {
                 lexer->mark_end(lexer);
                 advance(lexer);
-                if (iswspace(lexer->lookahead)) {
-                    lexer->result_symbol = EXTGLOB_PATTERN;
-                    return was_non_alpha;
-                }
+                // The ')' ends the case item's pattern, also when a statement
+                // follows it directly, as in `*)x=1;;`.
+                lexer->result_symbol = EXTGLOB_PATTERN;
+                return was_non_alpha;
             }
 
             if (iswspace(lexer->lookahead)) {

@@ -758,6 +758,32 @@ fi
       argument: (raw_string))))
 
 ================================================================================
+Case items with a statement straight after the pattern
+================================================================================
+
+case $1 in
+' _ |_|')output=0;;
+*)output=?;;
+esac
+
+--------------------------------------------------------------------------------
+
+(program
+  (case_statement
+    (simple_expansion
+      (variable_name))
+    (case_item
+      (raw_string)
+      (variable_assignment
+        (variable_name)
+        (number)))
+    (case_item
+      (extglob_pattern)
+      (variable_assignment
+        (variable_name)
+        (word)))))
+
+================================================================================
 Case statements
 ================================================================================
 
