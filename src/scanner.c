@@ -717,6 +717,8 @@ regex:
             lexer->mark_end(lexer);
 
             State state = {false, false, false, false, false, 0, 0, 0};
+            bool space_ends_regex =
+                !valid_symbols[REGEX] && !valid_symbols[REGEX_NO_SLASH] && valid_symbols[REGEX_NO_SPACE];
             while (!state.done) {
                 if (state.in_single_quote) {
                     if (lexer->lookahead == '\'') {
@@ -753,10 +755,14 @@ regex:
                         state.last_was_escape = false;
                         break;
                     case ']':
-                        if (state.bracket_depth == 0) {
+                        // In `[[ $x =~ \[(.*)] ]]` the regex ends at the space, so an
+                        // unmatched ']' inside it is a literal character.
+                        if (state.bracket_depth == 0 && !(space_ends_regex && state.advanced_once)) {
                             state.done = true;
                         }
-                        state.bracket_depth--;
+                        if (state.bracket_depth > 0 || state.done) {
+                            state.bracket_depth--;
+                        }
                         state.last_was_escape = false;
                         break;
                     case '}':
@@ -811,6 +817,7 @@ regex:
                         if (lexer->lookahead == '\\') {
                             state.found_non_alnumdollarunderdash = true;
                             advance(lexer);
+                            state.advanced_once = true;
                             if (!lexer->eof(lexer)) {
                                 advance(lexer);
                             }
@@ -841,6 +848,7 @@ regex:
                                 state.found_non_alnumdollarunderdash = true;
                             }
                             advance(lexer);
+                            state.advanced_once = true;
                         }
                     }
                 }

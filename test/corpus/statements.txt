@@ -1224,6 +1224,41 @@ $((${n} < 10 ? ${n} : 10))
           (number))))))
 
 ================================================================================
+Test commands with an unmatched ] in a regex
+================================================================================
+
+[[ $1 =~ \[(.*)] ]] && echo "${BASH_REMATCH[1]}"
+[[ "$2" =~ - ]] && die
+
+--------------------------------------------------------------------------------
+
+(program
+  (list
+    (test_command
+      (binary_expression
+        (simple_expansion
+          (variable_name))
+        (regex)))
+    (command
+      (command_name
+        (word))
+      (string
+        (expansion
+          (subscript
+            (variable_name)
+            (number))))))
+  (list
+    (test_command
+      (binary_expression
+        (string
+          (simple_expansion
+            (variable_name)))
+        (regex)))
+    (command
+      (command_name
+        (word)))))
+
+================================================================================
 Test commands with regexes
 ================================================================================
 
