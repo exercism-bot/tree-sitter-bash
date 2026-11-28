@@ -992,36 +992,22 @@ module.exports = grammar({
 
     _expansion_max_length: $ => seq(
       field('operator', ':'),
-      optional(choice(
-        $._simple_variable_name,
-        $.number,
-        $.arithmetic_expansion,
-        $.expansion,
-        $.parenthesized_expression,
-        $.command_substitution,
-        alias($._expansion_max_length_binary_expression, $.binary_expression),
-        /\n/,
-      )),
+      optional(choice($._expansion_max_length_expression, /\n/)),
       optional(seq(
         field('operator', ':'),
-        optional($.simple_expansion),
-        optional(choice(
-          $._simple_variable_name,
-          $.number,
-          $.arithmetic_expansion,
-          $.expansion,
-          $.parenthesized_expression,
-          $.command_substitution,
-          alias($._expansion_max_length_binary_expression, $.binary_expression),
-          /\n/,
-        )),
+        optional(choice($._expansion_max_length_expression, /\n/)),
       )),
     ),
 
     _expansion_max_length_expression: $ => choice(
       $._simple_variable_name,
       $.number,
+      $.simple_expansion,
       $.expansion,
+      $.string,
+      $.arithmetic_expansion,
+      $.parenthesized_expression,
+      $.command_substitution,
       alias($._expansion_max_length_binary_expression, $.binary_expression),
     ),
     _expansion_max_length_binary_expression: $ => {

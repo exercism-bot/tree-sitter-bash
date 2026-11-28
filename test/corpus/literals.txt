@@ -685,6 +685,67 @@ ${comp[@]:start:end*2-start}
           (variable_name))))))
 
 ================================================================================
+Variable Expansions: Substring offsets and lengths
+================================================================================
+
+${str:$i:1}
+${alpha:25-$i:1}
+"${s:"$idx":1}"
+${alpha:(i + $2)%26:1}
+${input[@]:$start:$end}
+
+--------------------------------------------------------------------------------
+
+(program
+  (command
+    (command_name
+      (expansion
+        (variable_name)
+        (simple_expansion
+          (variable_name))
+        (number))))
+  (command
+    (command_name
+      (expansion
+        (variable_name)
+        (binary_expression
+          (number)
+          (simple_expansion
+            (variable_name)))
+        (number))))
+  (command
+    (command_name
+      (string
+        (expansion
+          (variable_name)
+          (string
+            (simple_expansion
+              (variable_name)))
+          (number)))))
+  (command
+    (command_name
+      (expansion
+        (variable_name)
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression
+              (word)
+              (simple_expansion
+                (variable_name))))
+          (number))
+        (number))))
+  (command
+    (command_name
+      (expansion
+        (subscript
+          (variable_name)
+          (word))
+        (simple_expansion
+          (variable_name))
+        (simple_expansion
+          (variable_name))))))
+
+================================================================================
 Variable Expansions with operators
 ================================================================================
 
