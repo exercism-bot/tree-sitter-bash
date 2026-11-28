@@ -746,6 +746,8 @@ module.exports = grammar({
 
     _arithmetic_literal: $ => prec(1, choice(
       $.number,
+      // (( n = 1$(date +%j) - 1 )) joins the digits to the command's output
+      alias($._arithmetic_concatenation, $.concatenation),
       alias($._arithmetic_subscript, $.subscript),
       $.simple_expansion,
       $.expansion,
@@ -754,6 +756,11 @@ module.exports = grammar({
       $.string,
       $.raw_string,
     )),
+
+    _arithmetic_concatenation: $ => seq(
+      $.number,
+      repeat1(choice($.command_substitution, $.simple_expansion, $.expansion)),
+    ),
 
     // In arithmetic, the index is an arithmetic expression too, as in
     // (( a[b ? c : d] )) or (( a[b[c]]=c ))

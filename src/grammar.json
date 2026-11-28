@@ -4201,6 +4201,15 @@
             "type": "ALIAS",
             "content": {
               "type": "SYMBOL",
+              "name": "_arithmetic_concatenation"
+            },
+            "named": true,
+            "value": "concatenation"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
               "name": "_arithmetic_subscript"
             },
             "named": true,
@@ -4232,6 +4241,35 @@
           }
         ]
       }
+    },
+    "_arithmetic_concatenation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "command_substitution"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "simple_expansion"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expansion"
+              }
+            ]
+          }
+        }
+      ]
     },
     "_arithmetic_subscript": {
       "type": "SEQ",

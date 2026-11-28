@@ -186,6 +186,10 @@
           "named": true
         },
         {
+          "type": "concatenation",
+          "named": true
+        },
+        {
           "type": "expansion",
           "named": true
         },
@@ -959,6 +963,10 @@
         },
         {
           "type": "command_substitution",
+          "named": true
+        },
+        {
+          "type": "concatenation",
           "named": true
         },
         {
