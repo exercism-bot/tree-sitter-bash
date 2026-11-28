@@ -514,6 +514,30 @@ done )
               (variable_name))))))))
 
 ================================================================================
+If statements with a brace group just before fi
+================================================================================
+
+if [[ $r == '-' ]]; then { echo 0; exit; } fi
+
+--------------------------------------------------------------------------------
+
+(program
+  (if_statement
+    (test_command
+      (binary_expression
+        (simple_expansion
+          (variable_name))
+        (raw_string)))
+    (compound_statement
+      (command
+        (command_name
+          (word))
+        (number))
+      (command
+        (command_name
+          (word))))))
+
+================================================================================
 If statements
 ================================================================================
 

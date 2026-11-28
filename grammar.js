@@ -127,10 +127,20 @@ module.exports = grammar({
       optional($._terminator),
     )),
 
-    _terminated_statement: $ => repeat1(seq(
-      $._statement,
-      $._terminator,
-    )),
+    _terminated_statement: $ => choice(
+      repeat1(seq(
+        $._statement,
+        $._terminator,
+      )),
+      // Bash ends a list at a closing brace, as in `then { echo; } fi`
+      seq(
+        repeat(seq(
+          $._statement,
+          $._terminator,
+        )),
+        $.compound_statement,
+      ),
+    ),
 
     // Statements
 
